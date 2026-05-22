@@ -18,4 +18,8 @@
     <Folder Include="wwwroot\IMages\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\gymmangement.bll\gymmangement.bll.csproj" />
+  </ItemGroup>
+
 </Project>

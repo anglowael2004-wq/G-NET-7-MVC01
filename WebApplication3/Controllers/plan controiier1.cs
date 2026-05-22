@@ -6,24 +6,32 @@ namespace WebApplication3.Controllers
 {
     public class plan_controiier1 : Controller
     {
-        private readonly GymDbContext context;
-        public plan_controiier1()
-        {
-            context = new GymDbContext();
+        //private readonly GymDbContext context;
 
-        }
-        public async Task<IActionResult> Index()
+        private readonly IPlanRepository planRepository= new planrepositer();
+        public plan_controiier1(IPlanRepository planRepository)
         {
-            var plans = await context.Plans.ToListAsync();
+            this.planRepository = planRepository;
+        }
+        //public plan_controiier1()
+        //{
+        //    context = new GymDbContext();
+
+        //}
+        public async Task<IActionResult> Index(CancellationToken ct = default)
+        {
+            var plans = await planRepository.getallasync(ct:ct);
             return View(plans);
         }
 
-        public async Task<IActionResult> Details(int id)
+        public async Task<IActionResult> Details(int id, CancellationToken ct = default)
         {
-            var plan = await context.Plans.FindAsync(id);
+            var plan = await planRepository.getbyidasync(id, ct);
             if (plan is null)
                 return RedirectToAction(nameof(Index));
             return View(plan);
         }
+
+       
     }
 }
